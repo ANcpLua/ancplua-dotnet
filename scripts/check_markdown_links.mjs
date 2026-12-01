@@ -29,7 +29,7 @@ function anchors(file) {
 }
 export function checkLinks(root, document) {
   const failures = [];
-  const skill = /^(packages\/(?:ancplua-dotnet|mstest-extensions|prepare-plugin-submission)\/skills\/[^/]+)\//.exec(relative(root, document));
+  const skill = /^(packages\/ancplua-dotnet\/skills\/[^/]+)\//.exec(relative(root, document));
   const skillRoot = skill ? resolve(root, skill[1]) : undefined;
   const catalogFile = resolve(root, ".agents/plugins/marketplace.json");
   const packages = new Map(existsSync(catalogFile)
@@ -68,12 +68,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const selected = [...new Set(files)].filter(f => f.endsWith(".md") && existsSync(resolve(root, f)) && (
     !f.includes("/") || f.startsWith("docs/") ||
     f.startsWith("packages/ancplua-dotnet/") ||
-    /^packages\/mstest-extensions\/(?:README.md|AGENTS.md|skills\/)/.test(f) ||
+    /^packages\/mstest-extensions\/(?:README.md|AGENTS.md)$/.test(f) ||
     /^packages\/nami\/[^/]+\.md$/.test(f) ||
     f.startsWith("packages/nami/plugins/nami/skills/fixture-scope/") ||
-    f.startsWith("packages/nami/plugins/nami/skills/codex-native-messaging/") ||
-    f.startsWith("packages/prepare-plugin-submission/skills/") ||
-    f === "packages/prepare-plugin-submission/README.md"
+    f.startsWith("packages/nami/plugins/nami/skills/codex-native-messaging/")
   ));
   let count = 0;
   for (const file of selected) {

@@ -17,3 +17,7 @@ The unchanged Account archive contains 34 text files with an extra blank line at
 On 2026-10-28, `mstest` and `mstest-assertions` moved from the Nami package to
 `packages/mstest-extensions/skills/`, including their maintenance and verification.
 The original source inventory remains an immutable import receipt, not the current layout.
+
+On 2026-12-01 the two MSTest skills moved on to `ANcpLua/claude-skills`, and
+`packages/prepare-plugin-submission` was removed. The source inventory still lists
+both as they were imported.

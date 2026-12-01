@@ -7,29 +7,23 @@ pins markdownlint-cli2 0.24.0 and its parser dependencies. The same command runs
 on pushes and pull requests; CI never applies automatic fixes.
 
 - Markdownlint checks the maintained .NET skill/reference areas, package guidance
-  and root documentation. Historical evaluation prompts, immutable union exports,
-  Submission Studio's historical evidence/templates and the generated API table are
-  outside this formatting pass. Its maintained entrypoint and evaluation guidance
-  are included. They retain their package-specific validation.
+  and root documentation. Historical evaluation prompts and immutable union exports
+  are outside this formatting pass and retain their package-specific validation.
 - The link checker parses Markdown rather than matching link-like code examples.
-  It checks local files, reference-style links and GitHub heading anchors, including
-  every Submission Studio reference. Qualified handoffs such as
+  It checks local files, reference-style links and GitHub heading anchors. Qualified handoffs such as
   `ancplua-dotnet:performance` resolve against the marketplace catalog; removed or
   misspelled skill targets fail the check.
 - URLs into `ANcpLua/ancplua-dotnet/blob/main` and `tree/main` resolve against this
   checkout, so stale cross-package links fail before a push. Other web URLs are
   not fetched by this offline check.
-- `make check` validates the four package identities, skill counts, frontmatter
-  names/descriptions, local references and portable resources. Archive verification
-  includes the moved API generator template and the assertion examples.
-- `make verify-nami` and `make verify-mstest` run the package's executable evidence.
-  `make -C packages/mstest-extensions check-mstest-api` verifies generated API docs.
+- `make check` validates the two package identities, skill counts, frontmatter
+  names/descriptions, local references and portable resources.
+- `make verify-nami` runs Nami's executable evidence; `make verify-mstest` runs the
+  MSTest samples and failure probes.
 
-`mstest` owns API lookup, implementation, execution, extension and review workflows.
-Each workflow remains a local reference loaded for its task. `mstest-assertions`
-owns precise built-in assertion choices and corrections. Both are usable without
-sibling skill files. The link checker enforces this boundary throughout their
-Markdown references, including repository URLs that would otherwise hide a dependency.
+Since 2026-12-01 the `mstest` and `mstest-assertions` skills live in
+[`ANcpLua/claude-skills`](https://github.com/ANcpLua/claude-skills), which validates them.
+The dated sections below describe this repository as it was on their dates.
 
 ## Upstream validator — 2026-10-28
 

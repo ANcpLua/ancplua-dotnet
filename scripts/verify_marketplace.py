@@ -19,7 +19,7 @@ for entry in catalog['plugins']:
     manifest = json.loads((package / 'plugin.json').read_text())
     assert manifest['name'] == name, f'Wrong identity at {package}'
     skills = list((package / 'skills').glob('*/SKILL.md'))
-    assert len(skills) == {'ancplua-dotnet': 7, 'nami': 3, 'mstest-extensions': 2, 'prepare-plugin-submission': 1}[name]
+    assert len(skills) == {'ancplua-dotnet': 7, 'nami': 3}[name]
     for skill in skills:
         text = skill.read_text()
         assert text.startswith('---\n'), f'Missing frontmatter: {skill}'
@@ -32,5 +32,5 @@ for entry in catalog['plugins']:
         assert isinstance(description, str) and 0 < len(description.strip()) <= 1024, f'Invalid skill description: {skill}'
     assert not any(p.is_symlink() for folder in ['skills', 'assets'] for p in (package / folder).rglob('*')), f'Symlink in packaged resources of {name}'
     print(f"{name}: {manifest['version']}, {len(skills)} skills, {source['path']}")
-assert seen == {'ancplua-dotnet', 'nami', 'mstest-extensions', 'prepare-plugin-submission'}
-print('Marketplace: all package identities and source paths verified; all four sources are contained in this repository.')
+assert seen == {'ancplua-dotnet', 'nami'}
+print('Marketplace: all package identities and source paths verified; both sources are contained in this repository.')

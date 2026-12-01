@@ -31,10 +31,10 @@ creation and deletion live in [InputFixture.cs](examples/InputFixture.cs).
 Read [MSTest lifecycle](references/mstest-lifecycle.md) for API signatures,
 cleanup ordering, host injection restrictions and temporary-file behavior.
 Read [ownership boundaries](references/ownership.md) before changing retention.
-For assertion-specific work, use `mstest-extensions:mstest-assertions`
-([source](https://github.com/ANcpLua/ancplua-dotnet/blob/main/packages/mstest-extensions/skills/mstest-assertions/SKILL.md)) to select
-the most precise 4.5.1 assertion for the intended contract, and the
-`mstest-extensions:mstest` ([source](https://github.com/ANcpLua/ancplua-dotnet/blob/main/packages/mstest-extensions/skills/mstest/SKILL.md)) for general APIs.
+For assertion-specific work, use `ancplua:mstest-assertions`
+([source](https://github.com/ANcpLua/claude-skills/blob/main/plugins/ancplua/skills/mstest-assertions/SKILL.md)) to select
+the most precise 4.5.1 assertion for the intended contract, and
+`ancplua:mstest` ([source](https://github.com/ANcpLua/claude-skills/blob/main/plugins/ancplua/skills/mstest/SKILL.md)) for general APIs.
 
 Do not add a daemon, scheduler, unconditional archive or new retention policy.
 Respect the repository's existing policy. Scope disposal works during normal

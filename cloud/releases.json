@@ -5,20 +5,10 @@
       "version": "0.7.6",
       "sha256": "a43b40af10c73f2b0757e805d33de987c98cc25abd6c1dff9c31fd8f1c2c30b8"
     },
-    "mstest-extensions": {
-      "release_id": "pluginrel_6b0a189572c481918543562350362be5",
-      "version": "4.1.2",
-      "sha256": "c733034954434b153f30b9d12b50cd23f486b28790917196714b2ddb964309ff"
-    },
     "nami": {
       "release_id": "pluginrel_6ae1525b51d88191ba72182fefb95d7b",
       "version": "0.1.4",
       "sha256": "30596bd44bb655516f83dd1d2e74163bdfe188d1a9b12cc61d1581c5b1869c6c"
-    },
-    "prepare-plugin-submission": {
-      "release_id": "pluginrel_6ae15268d6a881918c027fd64b9ed368",
-      "version": "2.3.2",
-      "sha256": "308eacd2d0e37102d9021efe658d1c0a95642116b3fa07d12584e8a41b04ba2c"
     }
   }
 }

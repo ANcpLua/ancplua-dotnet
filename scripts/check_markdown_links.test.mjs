@@ -32,14 +32,14 @@ test("missing relative files fail", t => {
 test("skill references cannot depend on an existing sibling resource", t => {
   const root = mkdtempSync(join(tmpdir(), "ancplua-skill-links-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const skill = join(root, "packages/mstest-extensions/skills/mstest");
-  const sibling = join(root, "packages/mstest-extensions/skills/mstest-assertions");
+  const skill = join(root, "packages/ancplua-dotnet/skills/mstest");
+  const sibling = join(root, "packages/ancplua-dotnet/skills/mstest-assertions");
   mkdirSync(join(skill, "references"), { recursive: true });
   mkdirSync(sibling, { recursive: true });
   writeFileSync(join(skill, "SKILL.md"), "# Core\n");
   writeFileSync(join(sibling, "SKILL.md"), "# Assertions\n");
   const document = join(skill, "references/workflow.md");
-  writeFileSync(document, "[local](../SKILL.md#core)\n[sibling](../../mstest-assertions/SKILL.md)\n[remote sibling](https://github.com/ANcpLua/ancplua-dotnet/blob/main/packages/mstest-extensions/skills/mstest-assertions/SKILL.md)");
+  writeFileSync(document, "[local](../SKILL.md#core)\n[sibling](../../mstest-assertions/SKILL.md)\n[remote sibling](https://github.com/ANcpLua/ancplua-dotnet/blob/main/packages/ancplua-dotnet/skills/mstest-assertions/SKILL.md)");
   const errors = checkLinks(root, document);
   assert.equal(errors.length, 2);
   for (const error of errors) assert.match(error, /leaves self-contained skill/);
