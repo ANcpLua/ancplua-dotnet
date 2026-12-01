@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ancplua-dotnet",
-  "version": "0.7.8",
-  "description": "C# refactoring, MSBuild, NuGet version management, Roslyn analyzers, runtime performance and layered releases for SDK-style .NET. Native MSTest work routes to mstest-extensions.",
+  "version": "0.7.9",
+  "description": "C# refactoring, MSBuild, NuGet version management, Roslyn analyzers, runtime performance and layered releases for SDK-style .NET. Native MSTest work routes to the MSTest skills of the ancplua plugin.",
   "author": {
     "name": "Alexander Nachtmann"
   },

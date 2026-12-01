@@ -45,19 +45,15 @@ test("skill references cannot depend on an existing sibling resource", t => {
   for (const error of errors) assert.match(error, /leaves self-contained skill/);
 });
 
-test("qualified handoffs resolve through the marketplace, not sibling files", t => {
+test("qualified handoffs resolve through the package map, not sibling files", t => {
   const root = mkdtempSync(join(tmpdir(), "ancplua-handoffs-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const catalog = join(root, ".agents/plugins");
-  mkdirSync(catalog, { recursive: true });
   mkdirSync(join(root, "packages/dotnet/skills/performance"), { recursive: true });
   writeFileSync(join(root, "packages/dotnet/skills/performance/SKILL.md"), "# Performance\n");
-  writeFileSync(join(catalog, "marketplace.json"), JSON.stringify({ plugins: [
-    { name: "ancplua-dotnet", source: { path: "packages/dotnet" } }
-  ] }));
+  const packages = new Map([["ancplua-dotnet", "packages/dotnet"]]);
   const document = join(root, "source.md");
   writeFileSync(document, "Invoke `ancplua-dotnet:performance`.\n");
-  assert.deepEqual(checkLinks(root, document), []);
+  assert.deepEqual(checkLinks(root, document, packages), []);
   writeFileSync(document, "Invoke `ancplua-dotnet:retired-performance`.\n");
-  assert.match(checkLinks(root, document)[0], /missing marketplace skill handoff/);
+  assert.match(checkLinks(root, document, packages)[0], /missing plugin skill handoff/);
 });

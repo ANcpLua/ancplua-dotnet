@@ -34,5 +34,5 @@ applicable law does not allow to be excluded.
 For questions and bug reports, use the
 [issue tracker](https://github.com/ANcpLua/ancplua-dotnet/issues), without posting
 confidential information. This independent community project does not imply
-endorsement by OpenAI, Microsoft or GitHub. Updated terms are published here;
+endorsement by Anthropic, Microsoft or GitHub. Updated terms are published here;
 they do not revoke license rights already granted for existing copies.

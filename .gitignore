@@ -6,7 +6,6 @@ __pycache__/
 **/obj/
 **/TestResults/
 **/artifacts/
-.local/
 node_modules/
 
 /node_modules/

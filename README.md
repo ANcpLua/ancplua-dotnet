@@ -1,31 +1,32 @@
 # ancplua-dotnet
 
-One repository for the ANcpLua .NET plugin marketplace, source packages and verification. The catalog is `.agents/plugins/marketplace.json`.
+Source packages and verification for the ANcpLua .NET plugins.
 
 | Plugin | Source | Current package |
 | --- | --- | --- |
-| `ancplua-dotnet` | [General .NET workflows](packages/ancplua-dotnet/README.md) | 0.7.8; seven skills |
-| `nami` | [Unions, fixtures and Codex messaging](packages/nami/README.md) | 0.1.5; three skills |
+| `ancplua-dotnet` | [General .NET workflows](packages/ancplua-dotnet/README.md) | 0.7.9; seven skills, two agents |
+| `nami` | [Unions and fixtures](packages/nami/README.md) | 0.2.0; two skills |
 
-The public plugins keep their existing names and responsibilities. Nami supplies union, fixture-ownership and Codex messaging guidance. General build/package work belongs to `ancplua-dotnet`.
-
-On 2026-12-01 two packages left this marketplace. The MSTest skills `mstest` and `mstest-assertions` moved to [`ANcpLua/claude-skills`](https://github.com/ANcpLua/claude-skills), where the `ancplua` plugin ships them; [`packages/mstest-extensions`](packages/mstest-extensions/README.md) keeps their executable samples and failure probes. Submission Studio (`prepare-plugin-submission`), a Codex plugin, was removed; git history and the archived `ANcpLua/prepare-plugin-submission` keep its source.
+General build and package work belongs to `ancplua-dotnet`. Nami supplies union and fixture-ownership guidance.
 
 ## Install
 
-For the maintainer account, use the two [fixed cloud plugins](docs/cloud-plugins.md) in both ChatGPT web and Codex desktop. Their archives are generated from this repository; the duplicate Git installations have been removed. Updates replace releases on the same cloud IDs. A Git push alone does not upload a personal cloud release.
-
-Other users can install the public Git marketplace in Codex:
+Claude Code installs `ancplua-dotnet` from the Claude marketplace
+[`ANcpLua/ancplua-anthropic`](https://github.com/ANcpLua/ancplua-anthropic), which takes the plugin from
+`packages/ancplua-dotnet` of this repository:
 
 ```sh
-codex plugin marketplace add ANcpLua/ancplua-dotnet
-codex plugin add ancplua-dotnet@ancplua-dotnet
-codex plugin add nami@ancplua-dotnet
+claude plugin marketplace add ANcpLua/ancplua-anthropic
+claude plugin install ancplua-dotnet@ancplua-anthropic
 ```
 
-These commands change installation and are separate from source verification. Choose one distribution per plugin: installing both Git and cloud creates two identities. Source migration does not automatically remove an installed plugin.
+As of 2026-12-01 no marketplace lists `nami`.
 
-The [migration record](migration/README.md) records provenance and version alignment.
+## History
+
+On 2026-12-01 two packages left this repository. The MSTest skills `mstest` and `mstest-assertions` moved to [`ANcpLua/claude-skills`](https://github.com/ANcpLua/claude-skills), where the `ancplua` plugin ships them; [`packages/mstest-extensions`](packages/mstest-extensions/README.md) keeps their executable samples and failure probes. Submission Studio (`prepare-plugin-submission`), a Codex plugin, was removed; git history and the archived `ANcpLua/prepare-plugin-submission` keep its source.
+
+The same day the Codex and ChatGPT side ended, by the owner's decision: Codex and ChatGPT are no longer in use. The Codex marketplace `.agents/plugins/marketplace.json`, the ChatGPT cloud-plugin tooling (`cloud/`, `scripts/cloud_plugins.py`, `docs/cloud-plugins.md`), the Codex manifest and `agents/openai.yaml` files of `ancplua-dotnet`, and Nami's native Codex messaging skill are removed. Releases already uploaded to the owner's OpenAI account stay there and receive no further updates. Git history keeps the removed files.
 
 ## Verify and maintain
 
@@ -33,7 +34,6 @@ The [migration record](migration/README.md) records provenance and version align
 make check
 npm ci --ignore-scripts
 make check-docs
-make check-cloud
 make verify-nami
 make verify-mstest
 ```
@@ -43,10 +43,8 @@ link checks and the limits of the upstream skill-validator experiment.
 
 Each package retains its original tests, compiler pins and helpers. Root GitHub workflows run those checks with the appropriate package working directory. Package licenses remain in their respective directories.
 
-For local development, `scripts/local_marketplace.py` accepts explicit `--source NAME=PATH` values for every catalog entry and produces an ignored `.local/marketplace` view. It links sources without copying them. Do not edit installed caches.
-
 The C# union skill is an export of its canonical repository, `ANcpLua/csharp-union-types`. To compare or refresh it, use `make -C packages/nami check-union-sync UNION_SOURCE=/absolute/path/to/csharp-union-types` (a checkout of that repository) or the corresponding `sync-union` target.
 
 ## Migration
 
-The [source inventory](migration/source-inventory.json) records original commits, tracked-file hashes and the pre-existing user deletion omitted from the Nami package. The original source repositories are archived only after this tree and its consumers have been verified.
+The [migration record](migration/README.md) and [source inventory](migration/source-inventory.json) record original commits, tracked-file hashes and the pre-existing user deletion omitted from the Nami package. The inventory is an import receipt and lists files that later changes removed.

@@ -41,5 +41,5 @@ Choose a fresh artifact path outside tracked source; a capture alone is not a
 root-cause finding. The diagnostics reference covers events and interpretation.
 
 For build-time work, invoke `ancplua-dotnet:msbuild`; native MSTest verification
-uses `mstest-extensions:mstest`. Check availability before the handoff and report
+uses `ancplua:mstest`. Check availability before the handoff and report
 a missing specialist. This skill retains ownership of runtime measurement.

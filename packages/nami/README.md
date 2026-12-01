@@ -1,23 +1,23 @@
 # nami
 
-One portable plugin with three skills:
+One portable plugin with two skills:
 
 | Skill | Purpose |
 | --- | --- |
 | [C# unions](plugins/nami/skills/csharp-union-types/SKILL.md) | C# 15 unions, closed hierarchies, matching and serialization |
 | [Fixture scope](plugins/nami/skills/fixture-scope/SKILL.md) | Explicit ownership, shared inputs and cleanup |
-| [Native Codex messaging](plugins/nami/skills/codex-native-messaging/SKILL.md) | Verified thread identity, queue/resume semantics and bounded fan-out |
 
+Version 0.2.0 (2026-12-01) removes the native Codex messaging skill, the OpenAI listing
+fields of `plugin.json` and the Codex install line, because Codex and ChatGPT are no longer in use.
 Version 0.1.5 exports the union skill for the .NET 11 release (SDK 11.0.100) with
 its System.Text.Json union guidance, and the package checks run on that SDK.
 Version 0.1.4 clarified the existing fixture and message-delivery workflows as
 ordered steps. The fixture declaration is excerpted from the verified example;
 its implementation and lifecycle guarantees are unchanged.
 
-The package is listed in the central `ancplua-dotnet` marketplace. This repository
-has no standalone marketplace. Install it with `codex plugin add nami@ancplua-dotnet`
-after registering the central catalog. The package uses portable `plugin.json` and
-`skills/`. The [format decision](plugin-design.md) records the checked layout.
+As of 2026-12-01 no marketplace lists the package. It keeps the portable `plugin.json`
+and `skills/` layout. The C# union skill also ships in the `ancplua` plugin of
+[ANcpLua/claude-skills](https://github.com/ANcpLua/claude-skills), which Claude loads.
 The checks below do not install or register plugins.
 
 ```sh

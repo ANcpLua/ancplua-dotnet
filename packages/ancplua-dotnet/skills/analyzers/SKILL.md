@@ -7,7 +7,7 @@ license: Apache-2.0
 # Roslyn analyzer adoption and suppression hygiene
 
 Keep analyzer loading, packaging and severity configuration here. For an MSTest
-diagnostic's test-code correction, invoke the installed `mstest-extensions:mstest`
+diagnostic's test-code correction, invoke the installed `ancplua:mstest`
 skill for that part; preserve the requested scope. If unavailable, report the
 missing companion rather than claiming its guidance was applied.
 

@@ -46,7 +46,7 @@ its own last published version, never the one being built. Consumers move last, 
 1. Make the change, update `CHANGELOG.md` and anything else that names the old version: docs,
    templates, `global.json`, `Version.props`. Search for the old value across the repository.
 2. Run the repository's build, pack and test entrypoints the way CI does. For MSTest
-   execution, invoke the installed `mstest-extensions:mstest` skill; if unavailable,
+   execution, invoke the installed `ancplua:mstest` skill; if unavailable,
    report that gap and retain the repository's documented test entrypoint.
    A broken commit must never reach a publishing branch or tag.
 3. Commit, push, then tag if publishing is tag-driven:

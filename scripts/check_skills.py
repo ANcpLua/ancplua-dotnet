@@ -14,21 +14,22 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def marketplace_scopes(root):
-    """Discover every published package, failing rather than silently skipping one."""
-    catalog = json.loads((root / ".agents/plugins/marketplace.json").read_text())
+# Each plugin package and its manifest. The Claude marketplace ANcpLua/ancplua-anthropic
+# installs ancplua-dotnet from its folder here.
+PACKAGES = {
+    "ancplua-dotnet": ("packages/ancplua-dotnet", ".claude-plugin/plugin.json"),
+    "nami": ("packages/nami/plugins/nami", "plugin.json"),
+}
+
+
+def package_scopes(root, packages=PACKAGES):
+    """Find every package's skills, failing rather than silently skipping one."""
     scopes = []
-    names = set()
-    for entry in catalog["plugins"]:
-        source = entry["source"]
-        name = entry["name"]
-        if name in names or source["source"] != "git-subdir":
-            raise ValueError(f"Duplicate or unsupported marketplace source: {name}")
-        names.add(name)
-        package = (root / source["path"]).resolve()
+    for name, (path, manifest_path) in packages.items():
+        package = (root / path).resolve()
         if not package.is_relative_to(root.resolve()):
             raise ValueError(f"Package escapes repository: {name}")
-        manifest = json.loads((package / "plugin.json").read_text())
+        manifest = json.loads((package / manifest_path).read_text())
         if manifest["name"] != name:
             raise ValueError(f"Package identity mismatch: {name}")
         scope = package / "skills"
@@ -36,7 +37,7 @@ def marketplace_scopes(root):
             raise ValueError(f"Package has no discoverable skills: {name}")
         scopes.append(scope.relative_to(root.resolve()).as_posix())
     if not scopes or len(scopes) != len(set(scopes)):
-        raise ValueError("Marketplace must contain distinct skill sources")
+        raise ValueError("Packages must have distinct skill sources")
     return scopes
 
 
@@ -44,7 +45,7 @@ def verify_coverage(root, scopes, report):
     expected = {p.resolve() for scope in scopes for p in (root / scope).glob("*/SKILL.md")}
     actual = [(root / skill["skillMdPath"]).resolve() for skill in report["skills"]]
     if not expected or set(actual) != expected or len(actual) != len(expected) or report["counts"]["skillCount"] != len(expected):
-        raise ValueError("Validator did not inspect every marketplace skill exactly once")
+        raise ValueError("Validator did not inspect every package skill exactly once")
     return len(expected)
 
 
@@ -97,7 +98,7 @@ def main():
     args = parser.parse_args()
     output = ROOT / "artifacts/skill-validator"
     output.mkdir(parents=True, exist_ok=True)
-    scopes = marketplace_scopes(ROOT)
+    scopes = package_scopes(ROOT)
     validator = args.validator.resolve(strict=True) if args.validator else official_validator(output)
     command = [str(validator), "check", "--skills", *scopes, "--json"]
     with (output / "upstream-check.json").open("w") as report:

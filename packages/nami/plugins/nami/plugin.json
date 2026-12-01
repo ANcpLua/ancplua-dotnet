@@ -1,21 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nami",
-  "version": "0.1.5",
-  "description": "C# unions, explicit MSTest fixture ownership, and native Codex messaging.",
+  "version": "0.2.0",
+  "description": "C# unions and explicit MSTest fixture ownership.",
   "author": {
     "name": "ANcpLua"
-  },
-  "extensions": {
-    "com.openai": {
-      "interface": {
-        "displayName": "nami",
-        "shortDescription": "Unions, fixtures and messaging",
-        "developerName": "ANcpLua",
-        "category": "Developer Tools",
-        "capabilities": []
-      }
-    }
   },
   "repository": "https://github.com/ANcpLua/ancplua-dotnet"
 }

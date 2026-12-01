@@ -10,7 +10,7 @@ Every package version lives in exactly one place. A change that moves a version 
 place that has to agree with it in the same commit, or it is half a change.
 
 Keep version-chain work here. For MSTest runner, profile and project semantics,
-invoke the installed `mstest-extensions:mstest` skill. If unavailable, report the
+invoke the installed `ancplua:mstest` skill. If unavailable, report the
 missing companion rather than guessing its runner contract.
 
 ## 1. Where versions live

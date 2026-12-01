@@ -1,6 +1,5 @@
 .PHONY: check verify-nami verify-mstest
 check:
-	uv run --project packages/mstest-extensions --frozen python -B scripts/verify_marketplace.py
 	cd packages/ancplua-dotnet && scripts/verify.sh
 	cd packages/nami && uv run --frozen python -B scripts/validate.py
 	cd packages/nami && uv run --frozen python -B -m unittest discover -s tests -v
@@ -19,10 +18,3 @@ check-docs:
 check-skills:
 	python3 -B scripts/test_check_skills.py
 	python3 -B scripts/check_skills.py
-
-.PHONY: package-cloud check-cloud
-package-cloud:
-	python3 -B scripts/cloud_plugins.py build
-check-cloud:
-	python3 -B scripts/test_cloud_plugins.py
-	$(MAKE) package-cloud

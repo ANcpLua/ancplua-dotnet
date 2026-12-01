@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
-# Checks the plugin manifests and skill frontmatter.
+# Checks the plugin manifest and skill frontmatter.
 #   scripts/verify.sh            verify (exit 1 on any mismatch)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
-echo "== manifests"
-claude_version=$(python3 -c "import json;print(json.load(open('$root/.claude-plugin/plugin.json'))['version'])")
-codex_version=$(python3 -c "import json;print(json.load(open('$root/plugin.json'))['version'])")
-[[ "$claude_version" == "$codex_version" ]] || fail "version differs: .claude-plugin/plugin.json $claude_version, plugin.json $codex_version"
-echo "  both manifests at $claude_version"
+echo "== manifest"
+version=$(python3 -c "import json;print(json.load(open('$root/.claude-plugin/plugin.json'))['version'])")
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail ".claude-plugin/plugin.json: version '$version' is not x.y.z"
+echo "  .claude-plugin/plugin.json at $version"
 
 echo "== skills"
 for skill in "$root"/skills/*/SKILL.md; do

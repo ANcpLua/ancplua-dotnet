@@ -11,12 +11,12 @@ on pushes and pull requests; CI never applies automatic fixes.
   are outside this formatting pass and retain their package-specific validation.
 - The link checker parses Markdown rather than matching link-like code examples.
   It checks local files, reference-style links and GitHub heading anchors. Qualified handoffs such as
-  `ancplua-dotnet:performance` resolve against the marketplace catalog; removed or
-  misspelled skill targets fail the check.
+  `ancplua-dotnet:performance` resolve against the package map in
+  `scripts/check_markdown_links.mjs`; removed or misspelled skill targets fail the check.
 - URLs into `ANcpLua/ancplua-dotnet/blob/main` and `tree/main` resolve against this
   checkout, so stale cross-package links fail before a push. Other web URLs are
   not fetched by this offline check.
-- `make check` validates the two package identities, skill counts, frontmatter
+- `make check` validates the two package manifests, skill counts, frontmatter
   names/descriptions, local references and portable resources.
 - `make verify-nami` runs Nami's executable evidence; `make verify-mstest` runs the
   MSTest samples and failure probes.
@@ -63,8 +63,9 @@ To reuse an already verified binary locally:
 python3 scripts/check_skills.py --validator /path/to/skill-validator
 ```
 
-The gate discovers every package's skills from `.agents/plugins/marketplace.json`
-and verifies the exact reported source paths, not only the count. Missing packages,
+The gate discovers every package's skills from the package map in
+`scripts/check_skills.py` (until 2026-12-01 from the Codex catalog
+`.agents/plugins/marketplace.json`) and verifies the exact reported source paths, not only the count. Missing packages,
 empty skill directories, duplicate coverage and substituted paths fail. Regression
 checks exercise these failures before running the unmodified upstream tool.
 

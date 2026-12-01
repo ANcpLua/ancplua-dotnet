@@ -8,15 +8,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugins/nami'
-SKILLS = {'csharp-union-types', 'fixture-scope', 'codex-native-messaging'}
+SKILLS = {'csharp-union-types', 'fixture-scope'}
 
 
 def validate(root=ROOT):
     root = Path(root).resolve()
     plugin = root / 'plugins/nami'
     errors = []
-    if (root / '.agents/plugins/marketplace.json').exists():
-        errors.append('Use the central ancplua-dotnet marketplace; no standalone catalog')
     manifest = json.loads((plugin / 'plugin.json').read_text())
     if manifest.get('name') != 'nami':
         errors.append('Plugin must be named nami')
@@ -24,15 +22,12 @@ def validate(root=ROOT):
         errors.append('Missing portable plugin schema')
     if not re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:[-+][0-9A-Za-z.-]+)?', str(manifest.get('version', ''))):
         errors.append('Invalid plugin version')
-    interface = manifest.get('extensions', {}).get('com.openai', {}).get('interface', {})
-    if not 0 < len(interface.get('shortDescription', '')) <= 30:
-        errors.append('Listing subtitle must be 1 to 30 characters')
     for name in ('.codex', '.claude', '.codex-plugin', '.claude-plugin'):
         if (root / name).exists():
             errors.append(f'Unexpected compatibility tree: {name}')
     actual = {p.parent.name for p in (plugin / 'skills').glob('*/SKILL.md')}
     if actual != SKILLS or len(list((plugin / 'skills').rglob('SKILL.md'))) != len(SKILLS):
-        errors.append(f'Expected exactly three skills, found {sorted(actual)}')
+        errors.append(f'Expected exactly two skills, found {sorted(actual)}')
     for path in plugin.rglob('*'):
         if path.is_symlink():
             errors.append(f'Package contains a symlink: {path.relative_to(root)}')

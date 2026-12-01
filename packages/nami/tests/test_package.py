@@ -18,18 +18,18 @@ class PackageTests(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
-    def test_package_has_three_self_contained_skills(self):
+    def test_package_has_two_self_contained_skills(self):
         self.assertEqual([], validate(self.root))
 
     def test_missing_fixture_example_is_rejected(self):
         (self.root / 'plugins/nami/skills/fixture-scope/examples/FixtureLifecycleTests.cs').unlink()
         self.assertTrue(any('missing destination' in error for error in validate(self.root)))
 
-    def test_unexpected_fourth_skill_is_rejected(self):
+    def test_unexpected_third_skill_is_rejected(self):
         extra = self.root / 'plugins/nami/skills/extra'
         extra.mkdir()
         (extra / 'SKILL.md').write_text('---\nname: extra\ndescription: Unexpected skill\n---\n')
-        self.assertTrue(any('Expected exactly three skills' in error for error in validate(self.root)))
+        self.assertTrue(any('Expected exactly two skills' in error for error in validate(self.root)))
 
     def test_missing_skill_is_rejected(self):
         (self.root / 'plugins/nami/skills/fixture-scope/SKILL.md').unlink()
@@ -53,12 +53,6 @@ class PackageTests(unittest.TestCase):
         path = self.root / 'plugins/nami/skills/fixture-scope/SKILL.md'
         path.write_text(path.read_text() + '\n[bad](references/missing.md)\n')
         self.assertTrue(any('missing destination' in error for error in validate(self.root)))
-
-    def test_standalone_marketplace_is_rejected(self):
-        path = self.root / '.agents/plugins/marketplace.json'
-        path.parent.mkdir(parents=True)
-        path.write_text(json.dumps({'name': 'nami', 'plugins': []}))
-        self.assertIn('Use the central ancplua-dotnet marketplace; no standalone catalog', validate(self.root))
 
     def test_plugin_identity_is_checked(self):
         path = self.root / 'plugins/nami/plugin.json'

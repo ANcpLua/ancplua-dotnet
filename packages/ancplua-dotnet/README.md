@@ -1,12 +1,12 @@
 # ancplua-dotnet
 
-Rules and workflows for SDK-style .NET repositories, written for Claude Code and Codex from one tree.
+Rules and workflows for SDK-style .NET repositories, written for Claude Code.
 They cover C# refactoring, MSBuild authoring and review, NuGet version chains and CPM,
 Roslyn analyzer adoption, runtime performance and diagnostics, and layered
 NuGet releases that wait for nuget.org to index each layer before the next one moves.
 
-MSTest work belongs to the [MSTest Extensions](https://github.com/ANcpLua/ancplua-dotnet/tree/main/packages/mstest-extensions)
-companion. This plugin keeps a compact [routing table](skills/audit/references/mstest-routing.md)
+MSTest work belongs to the `mstest` and `mstest-assertions` skills of the `ancplua` plugin in
+[ANcpLua/claude-skills](https://github.com/ANcpLua/claude-skills). This plugin keeps a compact [routing table](skills/audit/references/mstest-routing.md)
 for mixed build/test requests. The antipattern examples come from fixing real repositories.
 
 ## Skills
@@ -28,11 +28,7 @@ for mixed build/test requests. The antipattern examples come from fixing real re
 | `dotnet-auditor` | Read-only audit of one repository; returns a ledger with file:line evidence. Fan out one per repository. |
 | `build-change-reviewer` | Reviews build/package diffs and routes MSTest concerns to the companion; reports only findings that pass a veracity gate. |
 
-Codex doesn't load agents from plugins; the `audit` skill tells Codex to spawn its own subagents per pass.
-
 ## Install
-
-Claude Code:
 
 ```bash
 claude plugin marketplace add ANcpLua/ancplua-anthropic
@@ -41,29 +37,17 @@ claude plugin install ancplua-dotnet@ancplua-anthropic
 
 Then run `/reload-plugins` in an open session.
 
-Codex public Git distribution (the maintainer account uses the
-[fixed cloud entries](https://github.com/ANcpLua/ancplua-dotnet/blob/main/docs/cloud-plugins.md) instead):
-
-```bash
-codex plugin marketplace add ANcpLua/ancplua-dotnet
-codex plugin add ancplua-dotnet@ancplua-dotnet
-codex plugin add mstest-extensions@ancplua-dotnet
-```
-
-Then start a new session.
-
 ## Layout
 
 ```text
 .claude-plugin/plugin.json   Claude Code manifest
-plugin.json                  Agent Plugins manifest with the Codex interface (extensions.com.openai)
-skills/<name>/SKILL.md       shared by both tools; Agent Skills frontmatter only
+skills/<name>/SKILL.md       Agent Skills frontmatter only
 agents/<name>.md             Claude Code subagents
 scripts/verify.sh            manifest/frontmatter checks (CI runs it on push, PRs and weekly)
 evals/                       existing Claude behavior evaluations and an unrelated-request check
 ```
 
-Both manifests carry the same `version`; raise it with every change.
+Raise the manifest `version` with every change, so an installed copy picks it up.
 
 ## Verify
 
@@ -73,7 +57,15 @@ claude plugin eval . --runs 1 --ablation none   # quick behavior check (model ca
 claude plugin eval .                            # full: 3 runs, with and without the plugin
 ```
 
-MSTest APIs and runner verification live in the companion package.
+MSTest guidance lives in `ANcpLua/claude-skills`; its executable samples are in `packages/mstest-extensions` of this repository.
+
+## 0.7.9
+
+On 2026-12-01 the Codex and ChatGPT distribution ended: the `plugin.json` manifest with its
+OpenAI interface and the two `agents/openai.yaml` files are removed, and
+`.claude-plugin/plugin.json` is the one manifest. MSTest handoffs now name `ancplua:mstest` and
+`ancplua:mstest-assertions`, where those skills moved on the same day. The privacy policy and
+terms name Anthropic in place of OpenAI. Skill guidance is otherwise unchanged.
 
 ## 0.7.2
 

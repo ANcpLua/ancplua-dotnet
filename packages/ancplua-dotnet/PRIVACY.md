@@ -1,6 +1,6 @@
 # ANcpLua .NET privacy policy
 
-Effective date: 19 October 2026
+Effective date: 1 December 2026
 
 ANcpLua .NET is maintained by Alexander Nachtmann (ANcpLua). This policy covers
 the plugin's skills, supporting scripts and repository support.
@@ -15,8 +15,8 @@ repositories, prompts or diagnostic artifacts.
 Your AI host may process source code, prompts, file paths, package metadata,
 build logs and diagnostics supplied by you or accessible to the host. The host's
 policies, permissions and account settings govern that processing, including
-storage, retention and training choices. For ChatGPT and Codex, see
-[OpenAI's privacy policy](https://openai.com/policies/privacy-policy/).
+storage, retention and training choices. For Claude, see
+[Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
 
 Requested workflows can run local commands, read project/package files, restore
 dependencies and write reports or temporary build artifacts. The release helper
