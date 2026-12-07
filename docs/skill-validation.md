@@ -64,8 +64,7 @@ python3 scripts/check_skills.py --validator /path/to/skill-validator
 ```
 
 The gate discovers every package's skills from the package map in
-`scripts/check_skills.py` (until 2026-12-01 from the Codex catalog
-`.agents/plugins/marketplace.json`) and verifies the exact reported source paths, not only the count. Missing packages,
+`scripts/check_skills.py` and verifies the exact reported source paths, not only the count. Missing packages,
 empty skill directories, duplicate coverage and substituted paths fail. Regression
 checks exercise these failures before running the unmodified upstream tool.
 

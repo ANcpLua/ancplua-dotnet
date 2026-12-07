@@ -36,9 +36,9 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             validate(self.root)
 
-    def test_legacy_provider_tree_is_rejected(self):
-        (self.root / '.codex').mkdir()
-        self.assertIn('Unexpected compatibility tree: .codex', validate(self.root))
+    def test_provider_tree_is_rejected(self):
+        (self.root / '.claude').mkdir()
+        self.assertIn('Unexpected compatibility tree: .claude', validate(self.root))
 
     def test_independent_union_changes_are_detected(self):
         path = self.root / 'plugins/nami/skills/csharp-union-types/SKILL.md'

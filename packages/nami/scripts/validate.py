@@ -22,7 +22,7 @@ def validate(root=ROOT):
         errors.append('Missing portable plugin schema')
     if not re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:[-+][0-9A-Za-z.-]+)?', str(manifest.get('version', ''))):
         errors.append('Invalid plugin version')
-    for name in ('.codex', '.claude', '.codex-plugin', '.claude-plugin'):
+    for name in ('.claude', '.claude-plugin'):
         if (root / name).exists():
             errors.append(f'Unexpected compatibility tree: {name}')
     actual = {p.parent.name for p in (plugin / 'skills').glob('*/SKILL.md')}
@@ -31,7 +31,7 @@ def validate(root=ROOT):
     for path in plugin.rglob('*'):
         if path.is_symlink():
             errors.append(f'Package contains a symlink: {path.relative_to(root)}')
-        if any(part in {'.claude', '.codex', '.claude-plugin', '.codex-plugin', 'bin', 'obj', '__pycache__', '.venv'} for part in path.relative_to(plugin).parts):
+        if any(part in {'.claude', '.claude-plugin', 'bin', 'obj', '__pycache__', '.venv'} for part in path.relative_to(plugin).parts):
             errors.append(f'Unexpected packaged directory: {path.relative_to(root)}')
     for name in SKILLS:
         skill = plugin / 'skills' / name

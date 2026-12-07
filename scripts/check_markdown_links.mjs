@@ -70,7 +70,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const selected = [...new Set(files)].filter(f => f.endsWith(".md") && existsSync(resolve(root, f)) && (
     !f.includes("/") || f.startsWith("docs/") ||
     f.startsWith("packages/ancplua-dotnet/") ||
-    /^packages\/mstest-extensions\/(?:README.md|AGENTS.md)$/.test(f) ||
+    /^packages\/mstest-extensions\/(?:README.md|CLAUDE.md)$/.test(f) ||
     /^packages\/nami\/[^/]+\.md$/.test(f) ||
     f.startsWith("packages/nami/plugins/nami/skills/fixture-scope/")
   ));

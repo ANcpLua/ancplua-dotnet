@@ -5,8 +5,8 @@ the AllMicrosoft extensions profile and Microsoft code coverage.
 
 The `mstest` and `mstest-assertions` agent skills that lived in `skills/` moved to
 [`ANcpLua/claude-skills`](https://github.com/ANcpLua/claude-skills/tree/main/plugins/ancplua/skills) on
-2026-12-01, where the `ancplua` plugin ships them. Changes to the skills go there. The skill folder, the
-Codex and ChatGPT plugin manifest, the packaging and install scripts and the model-selection evaluations served
+2026-12-01, where the `ancplua` plugin ships them. Changes to the skills go there. The skill folder, its
+plugin manifest, the packaging and install scripts and the model-selection evaluations served
 that plugin and were removed with it; git history keeps them. For the public API of an MSTest version, the
 skills point to `ref api` and [`ANcpLua/dotnet-api-notes`](https://github.com/ANcpLua/dotnet-api-notes).
 

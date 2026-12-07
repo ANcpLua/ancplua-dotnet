@@ -14,6 +14,6 @@ As of 2026-12-01 no marketplace lists it.
 - `make check` verifies exactly two skills, contained paths and the exported
   union fingerprints. Keep the plugin self-contained.
 - Installing the plugin or registering it in a marketplace waits for the owner's request.
-  `make check` rejects `.claude`, `.codex` and other manifest overlays in the package.
+  `make check` rejects `.claude`, `.claude-plugin` and other manifest overlays in the package.
 - Preserve unrelated work and the unified repository's existing remote. `.idea` belongs
   to Rider and must not be rewritten as part of packaging.

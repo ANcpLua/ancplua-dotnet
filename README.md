@@ -24,9 +24,7 @@ As of 2026-12-01 no marketplace lists `nami`.
 
 ## History
 
-On 2026-12-01 two packages left this repository. The MSTest skills `mstest` and `mstest-assertions` moved to [`ANcpLua/claude-skills`](https://github.com/ANcpLua/claude-skills), where the `ancplua` plugin ships them; [`packages/mstest-extensions`](packages/mstest-extensions/README.md) keeps their executable samples and failure probes. Submission Studio (`prepare-plugin-submission`), a Codex plugin, was removed; git history and the archived `ANcpLua/prepare-plugin-submission` keep its source.
-
-The same day the Codex and ChatGPT side ended, by the owner's decision: Codex and ChatGPT are no longer in use. The Codex marketplace `.agents/plugins/marketplace.json`, the ChatGPT cloud-plugin tooling (`cloud/`, `scripts/cloud_plugins.py`, `docs/cloud-plugins.md`), the Codex manifest and `agents/openai.yaml` files of `ancplua-dotnet`, and Nami's native Codex messaging skill are removed. Releases already uploaded to the owner's OpenAI account stay there and receive no further updates. Git history keeps the removed files.
+On 2026-12-01 two packages left this repository. The MSTest skills `mstest` and `mstest-assertions` moved to [`ANcpLua/claude-skills`](https://github.com/ANcpLua/claude-skills), where the `ancplua` plugin ships them; [`packages/mstest-extensions`](packages/mstest-extensions/README.md) keeps their executable samples and failure probes. Submission Studio (`prepare-plugin-submission`) was removed; git history and the archived `ANcpLua/prepare-plugin-submission` keep its source.
 
 ## Verify and maintain
 
