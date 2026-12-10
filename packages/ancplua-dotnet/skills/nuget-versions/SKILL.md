@@ -104,7 +104,8 @@ writes a literal over `Version="$(X)"` in `Directory.Packages.props` and leaves 
 
 - Renovate sees `Directory.Packages.props`, csproj files, `global.json` (`sdk.version` and
   `msbuild-sdks`), and nothing inside `Version.props` unless a regex custom manager reads it.
-  The ANcpLua shared preset (`github>ANcpLua/github-settings-automation`) reads this form:
+  The ANcpLua shared preset (`github>ANcpLua/renovate-config`, moved there from the archived
+  `github-settings-automation` on 2026-12-10) reads this form:
 
   ```xml
   <!-- renovate: datasource=nuget depName=ANcpLua.Roslyn.Utilities -->
@@ -112,9 +113,11 @@ writes a literal over `Version="$(X)"` in `Directory.Packages.props` and leaves 
   ```
 
   Every version property in a `Version.props` carries that comment, with the comment directly
-  above the property line.
-- First-party `ANcpLua.*` packages are grouped as `ancplua-sdk`. Minor and patch bumps automerge;
-  majors need review and land on `renovate/major-ancplua-sdk`.
+  above the property line. The preset compares these values as `semver-coerced`. Adding
+  `versioning=nuget` to the comment makes a bare `3.0.0` the range ">= 3.0.0", and Renovate never
+  raises such a property (measured 2026-12-10, renovate-config `a9e36e4`).
+- First-party `ANcpLua.*` packages are grouped as `ancplua-sdk` and automerge when CI passes,
+  majors included (since 2026-12-10); a major lands on `renovate/major-ancplua-sdk`.
 
 To review a Renovate PR:
 
